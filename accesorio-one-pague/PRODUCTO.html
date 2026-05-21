@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="./img/imagen 12.ico">
+    <link rel="stylesheet" href="./index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <title>Productos - Chillbag</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Poppins', sans-serif; background: #fafaf9; color: #1a1a1a; }
+
+        /* NAV */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2.5rem;
+            height: 60px;
+            background: #fff;
+            border-bottom: 1px solid #e8e5e0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        nav ul a {
+            font-size: 12px;
+            color: #888;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 400;
+            transition: color 0.2s;
+        }
+        nav ul a:hover, nav ul a.active { color: #1a1a1a; }
+        .cart-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 7px 16px;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: 'Poppins', sans-serif;
+            color: #1a1a1a;
+            transition: background 0.15s;
+        }
+        .cart-btn:hover { background: #f5f5f3; }
+        .cart-count {
+            background: #1a1a1a;
+            color: #fff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+        }
+
+        /* HERO */
+        .hero {
+            height: 200px;
+            background: #f0ede8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #e8e5e0;
+            overflow: hidden;
+        }
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-text {
+            text-align: center;
+        }
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #1a1a1a;
+        }
+        .hero-text p {
+            font-size: 12px;
+            color: #888;
+            letter-spacing: 2px;
+            margin-top: 6px;
+        }
+
+        /* FILTROS */
+        .cat-nav {
+            display: flex;
+            gap: 10px;
+            padding: 1.5rem 2.5rem;
+            border-bottom: 1px solid #e8e5e0;
+            background: #fff;
+            overflow-x: auto;
+        }
+        .cat-btn {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 8px 22px;
+            background: none;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: 'Poppins', sans-serif;
+            color: #888;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+        .cat-btn:hover { background: #f5f5f3; color: #1a1a1a; border-color: #bbb; }
+        .cat-btn.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+
+        /* PRODUCTOS */
+        .products-section { padding: 2.5rem; }
+        .section-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #aaa;
+            margin-bottom: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e8e5e0;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            border: 1px solid #e8e5e0;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #fff;
+            transition: border-color 0.2s, transform 0.15s;
+        }
+        .product-card:hover {
+            border-color: #bbb;
+            transform: translateY(-2px);
+        }
+        .product-img {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #f0ede8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-img-placeholder { font-size: 56px; opacity: 0.25; }
+        .product-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 3px 9px;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: #555;
+        }
+        .product-info { padding: 16px; }
+        .product-name {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+        .product-sub {
+            font-size: 12px;
+            color: #999;
+            font-style: italic;
+            margin-bottom: 14px;
+        }
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .product-price { font-size: 15px; font-weight: 500; }
+        .add-btn {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 7px 14px;
+            background: none;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: 'Poppins', sans-serif;
+            color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s;
+        }
+        .add-btn:hover { background: #f5f5f3; border-color: #bbb; }
+        .add-btn.added { border-color: #5a9e6f; color: #5a9e6f; }
+
+        /* CARRITO PANEL */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.25);
+            z-index: 99;
+            display: none;
+        }
+        .cart-overlay.open { display: block; }
+        .cart-panel {
+            position: fixed;
+            right: -420px;
+            top: 0;
+            width: 400px;
+            height: 100%;
+            background: #fff;
+            border-left: 1px solid #e8e5e0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.3s cubic-bezier(0.4,0,0.2,1);
+        }
+        .cart-panel.open { right: 0; }
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 1.75rem;
+            border-bottom: 1px solid #e8e5e0;
+        }
+        .cart-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+        .close-cart {
+            background: none;
+            border: 1px solid #e8e5e0;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #888;
+            width: 34px;
+            height: 34px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+        .close-cart:hover { color: #1a1a1a; border-color: #bbb; }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 1.75rem;
+        }
+        .cart-empty {
+            text-align: center;
+            padding: 4rem 0;
+            color: #bbb;
+            font-size: 13px;
+        }
+        .cart-empty-icon { font-size: 40px; display: block; margin-bottom: 14px; opacity: 0.3; }
+        .cart-item {
+            display: flex;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0ede8;
+            align-items: flex-start;
+        }
+        .cart-item-icon {
+            width: 54px;
+            height: 54px;
+            background: #f0ede8;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .cart-item-icon img { width: 100%; height: 100%; object-fit: cover; }
+        .cart-item-info { flex: 1; }
+        .cart-item-name { font-size: 13px; font-weight: 500; }
+        .cart-item-sub { font-size: 12px; color: #999; margin-top: 2px; font-style: italic; }
+        .cart-qty {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .qty-btn {
+            background: none;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a1a;
+            transition: background 0.1s;
+        }
+        .qty-btn:hover { background: #f5f5f3; }
+        .qty-num { font-size: 13px; font-weight: 500; min-width: 18px; text-align: center; }
+        .cart-item-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+        .cart-item-price { font-size: 13px; font-weight: 500; }
+        .remove-item {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #ccc;
+            font-size: 16px;
+            padding: 2px;
+            transition: color 0.15s;
+        }
+        .remove-item:hover { color: #c0392b; }
+        .cart-footer {
+            padding: 1.5rem 1.75rem;
+            border-top: 1px solid #e8e5e0;
+        }
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 16px;
+        }
+        .cart-total-label { font-size: 13px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+        .cart-total-amount { font-size: 20px; font-weight: 500; }
+        .checkout-btn {
+            width: 100%;
+            padding: 13px;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: opacity 0.15s;
+        }
+        .checkout-btn:hover { opacity: 0.82; }
+        .clear-btn {
+            width: 100%;
+            padding: 9px;
+            background: none;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 12px;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            margin-top: 10px;
+            color: #aaa;
+            letter-spacing: 0.5px;
+            transition: all 0.15s;
+        }
+        .clear-btn:hover { color: #c0392b; border-color: #e8b4b4; }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid #e8e5e0;
+            padding: 2rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            background: #fff;
+        }
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+        footer p { font-size: 12px; color: #aaa; }
+        .footer-links { display: flex; gap: 1.25rem; }
+        .footer-links a {
+            font-size: 12px;
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .footer-links a:hover { color: #1a1a1a; }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <a class="nav-logo" href="./index.html">CHILLBAG</a>
+    <ul>
+        <li><a href="./index.html">Inicio</a></li>
+        <li><a href="./MISION.html">Misión</a></li>
+        <li><a href="./vision.html">Visión</a></li>
+        <li><a href="./PRODUCTO.html" class="active">Productos</a></li>
+    </ul>
+    <button class="cart-btn" onclick="toggleCart()">
+        🛍️ Carrito
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <!-- Si tienes imagen de banner, descomenta la línea siguiente y elimina el div hero-text -->
+    <!-- <img src="./img/imagen 9.jpeg" alt="Banner Productos"> -->
+    <div class="hero-text">
+        <h1>Nuestros Productos</h1>
+        <p>Elegancia que te acompaña</p>
+    </div>
+</div>
+
+<!-- FILTROS -->
+<div class="cat-nav">
+    <button class="cat-btn active" onclick="filterCat('all', this)">Todos</button>
+    <button class="cat-btn" onclick="filterCat('one', this)">ChillBag One</button>
+    <button class="cat-btn" onclick="filterCat('smart', this)">ChillBag Smart</button>
+    <button class="cat-btn" onclick="filterCat('pro', this)">ChillBag Pro</button>
+</div>
+
+<!-- PRODUCTOS -->
+<section class="products-section">
+    <p class="section-label">Colección principal</p>
+    <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <span class="footer-logo">CHILLBAG</span>
+    <p>© 2026 Chillbag. Diseñado para acompañarte en cada aventura con estilo y comodidad.</p>
+    <div class="footer-links">
+        <a href="#">Envíos</a>
+        <a href="#">Privacidad</a>
+        <a href="#">Términos</a>
+    </div>
+</footer>
+
+<!-- OVERLAY Y PANEL DEL CARRITO -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+        <h2>CARRITO</h2>
+        <button class="close-cart" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <div class="cart-empty">
+            <span class="cart-empty-icon">🛍️</span>
+            Tu carrito está vacío
+        </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+        <div class="cart-total-row">
+            <span class="cart-total-label">Total</span>
+            <span class="cart-total-amount" id="cartTotal">$0</span>
+        </div>
+        <button class="checkout-btn">Proceder al pago</button>
+        <button class="clear-btn" onclick="clearCart()">🗑️ Vaciar carrito</button>
+    </div>
+</div>
+
+<script>
+    // =============================================
+    // PRODUCTOS — Edita aquí para cambiar los datos
+    // =============================================
+    const products = [
+        { id: 1, cat: 'one',   name: 'ChillBag One',   sub: 'Diamantes', price: 2400000, icon: '💎', tag: 'ONE',   img: './img/imagen 3.jpeg' },
+        { id: 2, cat: 'smart', name: 'ChillBag Smart', sub: 'Esmeralda', price: 2150000, icon: '🪨', tag: 'SMART', img: './img/imagen 4.jpeg' },
+        { id: 3, cat: 'pro',   name: 'ChillBag Pro',   sub: 'Zafiro',    price: 2100000, icon: '🔷', tag: 'PRO',   img: './img/imagen 11.jpeg' },
+    ];
+
+    let cart = [];
+
+    // Formato de precio colombiano
+    function fmt(n) {
+        return '$' + n.toLocaleString('es-CO');
+    }
+
+    // =============================================
+    // RENDERIZAR PRODUCTOS
+    // =============================================
+    function renderProducts(cat) {
+        const grid = document.getElementById('productsGrid');
+        const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+        grid.innerHTML = filtered.map(p => `
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="${p.img}" alt="${p.name} - ${p.sub}"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+                    <span class="product-img-placeholder" style="display:none">${p.icon}</span>
+                    <span class="product-tag">${p.tag}</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-name">${p.name}</div>
+                    <div class="product-sub">${p.sub}</div>
+                    <div class="product-footer">
+                        <span class="product-price">${fmt(p.price)}</span>
+                        <button class="add-btn" id="btn-${p.id}" onclick="addToCart(${p.id})">
+                            + Agregar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function filterCat(cat, el) {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        el.classList.add('active');
+        renderProducts(cat);
+    }
+
+    // =============================================
+    // LÓGICA DEL CARRITO
+    // =============================================
+    function addToCart(id) {
+        const p = products.find(x => x.id === id);
+        const existing = cart.find(x => x.id === id);
+        if (existing) {
+            existing.qty++;
+        } else {
+            cart.push({ ...p, qty: 1 });
+        }
+        renderCart();
+
+        const btn = document.getElementById('btn-' + id);
+        if (btn) {
+            btn.classList.add('added');
+            btn.textContent = '✓ Agregado';
+            setTimeout(() => {
+                btn.classList.remove('added');
+                btn.textContent = '+ Agregar';
+            }, 1300);
+        }
+    }
+
+    function removeFromCart(id) {
+        cart = cart.filter(x => x.id !== id);
+        renderCart();
+    }
+
+    function changeQty(id, delta) {
+        const item = cart.find(x => x.id === id);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+        renderCart();
+    }
+
+    function clearCart() {
+        if (cart.length === 0) return;
+        if (confirm('¿Vaciar el carrito?')) {
+            cart = [];
+            renderCart();
+        }
+    }
+
+    function renderCart() {
+        const count = cart.reduce((s, x) => s + x.qty, 0);
+        const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+
+        document.getElementById('cartCount').textContent = count;
+
+        const itemsEl  = document.getElementById('cartItems');
+        const footerEl = document.getElementById('cartFooter');
+
+        if (cart.length === 0) {
+            itemsEl.innerHTML = `
+                <div class="cart-empty">
+                    <span class="cart-empty-icon">🛍️</span>
+                    Tu carrito está vacío
+                </div>`;
+            footerEl.style.display = 'none';
+            return;
+        }
+
+        itemsEl.innerHTML = cart.map(item => `
+            <div class="cart-item">
+                <div class="cart-item-icon">
+                    <img src="${item.img}" alt="${item.name}"
+                         onerror="this.style.display='none'; this.parentElement.textContent='${item.icon}'">
+                </div>
+                <div class="cart-item-info">
+                    <div class="cart-item-name">${item.name}</div>
+                    <div class="cart-item-sub">${item.sub}</div>
+                    <div class="cart-qty">
+                        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+                        <span class="qty-num">${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty(${item.id}, +1)">+</button>
+                    </div>
+                </div>
+                <div class="cart-item-right">
+                    <span class="cart-item-price">${fmt(item.price * item.qty)}</span>
+                    <button class="remove-item" onclick="removeFromCart(${item.id})" title="Eliminar">✕</button>
+                </div>
+            </div>
+        `).join('');
+
+        document.getElementById('cartTotal').textContent = fmt(total);
+        footerEl.style.display = 'block';
+    }
+
+    function toggleCart() {
+        document.getElementById('cartPanel').classList.toggle('open');
+        document.getElementById('cartOverlay').classList.toggle('open');
+    }
+
+    // Iniciar
+    renderProducts('all');
+    // =============================================
+// CHECKOUT → INSTAGRAM DM
+// =============================================
+function checkout() {
+    if (cart.length === 0) return;
+
+    // Armar resumen del pedido
+    const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+    const lineas = cart.map(item =>
+        `• ${item.name} (${item.sub}) x${item.qty} → ${fmt(item.price * item.qty)}`
+    ).join('\n');
+
+    const mensaje =
+        `¡Hola! Quiero hacer el siguiente pedido 🛍️\n\n` +
+        `${lineas}\n\n` +
+        `💰 Total: ${fmt(total)}\n\n` +
+        `Por favor confirmen disponibilidad y método de pago. ¡Gracias!`;
+
+    // Tu usuario de Instagram (sin @)
+    const igUser = 'chillbag.co'; // ← CAMBIA ESTO por tu usuario real
+
+    // Copiar al portapapeles para que el usuario lo pegue en el DM
+    navigator.clipboard.writeText(mensaje).then(() => {
+        alert(
+            '✅ ¡Resumen copiado!\n\n' +
+            'Se abrirá Instagram. Ve al chat de @' + igUser +
+            ' y pega el mensaje con Ctrl+V (o mantén presionado en móvil).'
+        );
+        // Abrir Instagram DM
+        window.open('https://ig.me/m/' + igUser, '_blank');
+    }).catch(() => {
+        // Si el portapapeles falla, abrir igual
+        window.open('https://ig.me/m/' + igUser, '_blank');
+    });
+}
+</script>
+
+</body>
+</html>

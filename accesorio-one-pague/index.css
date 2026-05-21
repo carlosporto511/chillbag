@@ -1,0 +1,288 @@
+*{
+    padding: 0%;
+    margin: 0%;
+}
+
+.menu {
+  padding: 80px 20px;
+  background: linear-gradient(
+    rgba(0,0,0,0.5),
+    rgba(0,0,0,0.5)
+  ),
+  
+}
+
+.menu-h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  margin-bottom: 40px;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.tabla-contenedor {
+  max-width: 1100px;   
+  margin: auto;
+}
+
+
+table {
+  width: 100%;         
+  border-collapse: collapse;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+th {
+  padding: 18px;
+  font-size: 18px;
+  border: 1px solid rgba(255,255,255,0.5);
+  text-align: center;
+}
+
+
+td {
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,0.3);
+  text-align: center;
+  font-size: 16px;
+}
+
+
+tr:hover {
+  background-color: rgba(212, 175, 55, 0.15);
+}
+
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #fdfaf5;
+  color: #333;
+  line-height: 1.6;
+}
+
+nav {
+  background-color: #111;
+  padding: 15px 30px;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  list-style: none;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #f5f5f5;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+nav ul li a:hover {
+  color: #d4af37;
+}
+header {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.primer-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+header p {
+  max-width: 700px;
+  margin: auto;
+  font-size: 16px;
+}
+
+header img {
+  width: 300px;
+  margin-top: 30px;
+  border-radius: 10px;
+}
+
+
+.inicio {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.bienvenido {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+
+.nuestros-accesorio {
+  padding: 60px 20px;
+}
+
+.nuestro {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.acessorios {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: white;
+  width: 300px;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+
+article {
+  padding: 50px 20px;
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+}
+
+
+.producto {
+  padding: 100px 100px;
+  text-align: center;
+}
+
+.pro {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  margin-bottom: 30px;
+}
+
+.producto-ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.producto-li {
+  background: white;
+  padding: 15px;
+  width: 200px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.producto-li img {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+.menu{
+    background-color: #fff;
+}
+
+.menu-h2{
+    margin-bottom: 15px;
+}
+
+.menu table{
+    margin: 0 auto;
+    border-collapse: collapse;
+    width: 80%;
+}
+
+.menu th, .menu td{
+    padding: 12px;
+    border: 1px solid #ccc;
+}
+
+.contacto {
+  padding: 60px 20px;
+  background-color: #f1eee8;
+}
+
+form {
+  max-width: 400px;
+  margin: auto;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+input[type="submit"] {
+  background-color: #111;
+  color: white;
+  cursor: pointer;
+  border: none;
+}
+
+input[type="submit"]:hover {
+  background-color: #d4af37;
+}
+
+.footer {
+  background-color: #111;
+  color: #f5f5f5;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.logo-icon {
+  color: #d4af37;
+  margin-right: 5px;
+}
+
+.footer-text {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.footer-links a {
+  color: #f5f5f5;
+  margin: 0 10px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-links a:hover {
+  color: #d4af37;
+}
+
+.card{
+    background-image: url(../accesorio-one-pague/img/imagen-1.jpg);
+}
+.menu{
+    background-image: url(../accesorio-one-pague/img/imagen-2.jpg);
+}
+.articulo-1{
+  background-image: url(../accesorio-one-pague/img/imagen-4.jpg);
+}
